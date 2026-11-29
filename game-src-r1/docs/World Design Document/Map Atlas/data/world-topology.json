@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "title": "Echoes of the Ruins — World Topology",
+    "version": "0.1",
+    "kind": "topology-draft",
+    "rules": [
+      "No compass directions unless story-confirmed or design-approved",
+      "No distances, travel times, coordinates, or final borders",
+      "Confirmed / Inferred / Proposed / Unresolved must be preserved",
+      "Narrative order is not automatic adjacency"
+    ],
+    "source": "docs/World Design Document/World Bible"
+  },
+  "regions": [
+    {
+      "id": "sahl-basin",
+      "name": "The Sahl Basin",
+      "canon_status": "Proposed",
+      "region_type": "Inland Basin",
+      "map_layer": "settlement-canal",
+      "link_status": "linked",
+      "locations": [
+        "ain-al-sahl",
+        "ain-al-sahl-village-square",
+        "hassans-bakery",
+        "naders-workshop",
+        "basils-workshop",
+        "the-water-house",
+        "bridge-control-house",
+        "lifting-bridge-canal-crossing",
+        "opposite-bank-local-control-unit"
+      ],
+      "clusters": [
+        {
+          "id": "residential-workshop",
+          "status": "Proposed",
+          "locations": [
+            "ain-al-sahl",
+            "ain-al-sahl-village-square",
+            "hassans-bakery",
+            "naders-workshop",
+            "basils-workshop"
+          ]
+        },
+        {
+          "id": "water-crossing",
+          "status": "Mixed",
+          "locations": [
+            "the-water-house",
+            "bridge-control-house",
+            "lifting-bridge-canal-crossing",
+            "opposite-bank-local-control-unit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copper-verge",
+      "name": "The Copper Verge",
+      "canon_status": "Proposed",
+      "region_type": "Ruined Urban Belt",
+      "map_layer": "ruins-belt",
+      "link_status": "linked",
+      "locations": ["the-dead-city"]
+    },
+    {
+      "id": "dustroad-expanse",
+      "name": "The Dustroad Expanse",
+      "canon_status": "Proposed",
+      "region_type": "Arid Trade Corridor",
+      "map_layer": "open-road",
+      "link_status": "linked",
+      "locations": [
+        "abandoned-industrial-facility",
+        "signal-tower"
+      ]
+    },
+    {
+      "id": "archive-reach",
+      "name": "The Archive Reach",
+      "canon_status": "Proposed",
+      "region_type": "Archive Enclave",
+      "map_layer": "archive-settlement",
+      "link_status": "linked",
+      "locations": ["records-town"]
+    },
+    {
+      "id": "hollowback-range",
+      "name": "The Hollowback Range",
+      "canon_status": "Proposed",
+      "region_type": "Mountain Range",
+      "map_layer": "mountain-tunnel-detached",
+      "link_status": "unlinked",
+      "locations": [
+        "hollow-pass",
+        "hollow-pass-north-entrance",
+        "hollow-pass-south-entrance",
+        "hollow-pass-ventilation-maintenance-room"
+      ]
+    },
+    {
+      "id": "crown-high-station",
+      "name": "The Crown of the High Station",
+      "canon_status": "Proposed",
+      "region_type": "Highland / Observatory Zone",
+      "map_layer": "off-map",
+      "link_status": "unmapped",
+      "locations": ["high-station-observatory"]
+    }
+  ],
+  "locations": [
+    { "id": "ain-al-sahl", "name": "Ain al-Sahl", "region": "sahl-basin" },
+    { "id": "ain-al-sahl-village-square", "name": "Ain al-Sahl Village Square", "region": "sahl-basin" },
+    { "id": "hassans-bakery", "name": "Hassan's Bakery", "region": "sahl-basin" },
+    { "id": "naders-workshop", "name": "Nader's Workshop", "region": "sahl-basin" },
+    { "id": "basils-workshop", "name": "Basil's Workshop", "region": "sahl-basin" },
+    { "id": "the-water-house", "name": "The Water House", "region": "sahl-basin" },
+    { "id": "bridge-control-house", "name": "Bridge Control House", "region": "sahl-basin" },
+    { "id": "lifting-bridge-canal-crossing", "name": "The Lifting Bridge and Canal Crossing", "region": "sahl-basin" },
+    { "id": "opposite-bank-local-control-unit", "name": "Opposite-Bank Local Control Unit", "region": "sahl-basin" },
+    { "id": "the-dead-city", "name": "The Dead City", "region": "copper-verge" },
+    { "id": "abandoned-industrial-facility", "name": "Abandoned Industrial Facility", "region": "dustroad-expanse" },
+    { "id": "signal-tower", "name": "Signal Tower", "region": "dustroad-expanse" },
+    { "id": "records-town", "name": "Records Town", "region": "archive-reach" },
+    { "id": "unnamed-return-road-encounter", "name": "Unnamed Return-Road Encounter Site", "region": null, "notes": "Near Records Town return road; keep unmapped until approved" },
+    { "id": "hollow-pass", "name": "The Hollow Pass", "region": "hollowback-range" },
+    { "id": "hollow-pass-north-entrance", "name": "The Hollow Pass — North Entrance", "region": "hollowback-range" },
+    { "id": "hollow-pass-south-entrance", "name": "The Hollow Pass — South Entrance", "region": "hollowback-range" },
+    { "id": "hollow-pass-ventilation-maintenance-room", "name": "Hollow Pass Ventilation Maintenance Room", "region": "hollowback-range" },
+    { "id": "high-station-observatory", "name": "High Station Observatory (Unverified Reference)", "region": "crown-high-station" }
+  ],
+  "region_connections": [
+    {
+      "id": "sahl-basin--copper-verge",
+      "from": "sahl-basin",
+      "to": "copper-verge",
+      "name": "Sahl Basin — Copper Verge Interface",
+      "type": "Proposed Regional Proximity",
+      "canon_status": "Proposed",
+      "bidirectional": true
+    },
+    {
+      "id": "copper-verge--dustroad-expanse",
+      "from": "copper-verge",
+      "to": "dustroad-expanse",
+      "name": "Copper Verge — Dustroad Corridor",
+      "type": "Proposed Route Corridor",
+      "canon_status": "Proposed",
+      "bidirectional": true
+    },
+    {
+      "id": "dustroad-expanse--archive-reach",
+      "from": "dustroad-expanse",
+      "to": "archive-reach",
+      "name": "Dustroad Expanse — Archive Reach Route",
+      "type": "Proposed Route Corridor",
+      "canon_status": "Proposed",
+      "bidirectional": true
+    },
+    {
+      "id": "hollowback-range--external",
+      "from": "hollowback-range",
+      "to": null,
+      "name": "Hollowback Range — External Links Not Mapped",
+      "type": "Unresolved Regional Connection",
+      "canon_status": "Unresolved",
+      "bidirectional": false
+    },
+    {
+      "id": "crown-high-station--external",
+      "from": "crown-high-station",
+      "to": null,
+      "name": "Crown of the High Station — No Confirmed Regional Link",
+      "type": "Unresolved / Not Yet Mapped",
+      "canon_status": "Unresolved",
+      "bidirectional": false
+    }
+  ],
+  "location_connections": [
+    {
+      "id": "canal-crossing",
+      "from": "ain-al-sahl",
+      "to": "opposite-bank-local-control-unit",
+      "via": "lifting-bridge-canal-crossing",
+      "name": "Ain al-Sahl Canal Crossing",
+      "type": "Bridge Crossing",
+      "canon_status": "Confirmed",
+      "bidirectional": true,
+      "travel_context": "Caravan traffic; emergency cable car while bridge disabled"
+    },
+    {
+      "id": "ain-al-sahl--dead-city",
+      "from": "ain-al-sahl",
+      "to": "the-dead-city",
+      "name": "Ain al-Sahl to the Dead City",
+      "type": "Caravan Route Segment",
+      "canon_status": "Inferred",
+      "bidirectional": false,
+      "travel_context": "Outbound caravan toward Records Town"
+    },
+    {
+      "id": "dead-city--facility",
+      "from": "the-dead-city",
+      "to": "abandoned-industrial-facility",
+      "name": "Dead City to the Abandoned Industrial Facility",
+      "type": "Caravan Route Segment",
+      "canon_status": "Inferred",
+      "bidirectional": false,
+      "travel_context": "Same outbound caravan journey"
+    },
+    {
+      "id": "facility--signal-tower",
+      "from": "abandoned-industrial-facility",
+      "to": "signal-tower",
+      "name": "Abandoned Industrial Facility to the Signal Tower",
+      "type": "Caravan Route Segment",
+      "canon_status": "Inferred",
+      "bidirectional": false,
+      "travel_context": "Same outbound caravan journey; tower appears on the third day narratively"
+    },
+    {
+      "id": "signal-tower--records-town",
+      "from": "signal-tower",
+      "to": "records-town",
+      "name": "Signal Tower to Records Town",
+      "type": "Caravan Route Segment",
+      "canon_status": "Inferred",
+      "bidirectional": false,
+      "travel_context": "Outbound caravan; Records Town is destination"
+    },
+    {
+      "id": "hollow-pass-through",
+      "from": "hollow-pass-north-entrance",
+      "to": "hollow-pass-south-entrance",
+      "via": "hollow-pass",
+      "name": "Hollow Pass Through-Route",
+      "type": "Mountain Tunnel Route",
+      "canon_status": "Confirmed",
+      "bidirectional": true,
+      "travel_context": "Caravan shortcut through the mountain"
+    },
+    {
+      "id": "hollow-pass--maintenance",
+      "from": "hollow-pass",
+      "to": "hollow-pass-ventilation-maintenance-room",
+      "name": "Hollow Pass to Ventilation Maintenance Room",
+      "type": "Internal Access",
+      "canon_status": "Confirmed",
+      "bidirectional": false,
+      "travel_context": "Maintenance access inside the tunnel"
+    },
+    {
+      "id": "records-town--return-encounter",
+      "from": "records-town",
+      "to": "unnamed-return-road-encounter",
+      "name": "Records Town Return Road — Unmapped Encounter Area",
+      "type": "Return Route / Roadside Encounter",
+      "canon_status": "Unresolved",
+      "bidirectional": false,
+      "travel_context": "Caravan return journey"
+    }
+  ],
+  "map_drawing_order": {
+    "primary_spine_regions": [
+      "sahl-basin",
+      "copper-verge",
+      "dustroad-expanse",
+      "archive-reach"
+    ],
+    "detached_clusters": [
+      "hollowback-range"
+    ],
+    "off_map": [
+      "crown-high-station"
+    ],
+    "primary_location_spine": [
+      "ain-al-sahl",
+      "the-dead-city",
+      "abandoned-industrial-facility",
+      "signal-tower",
+      "records-town"
+    ]
+  }
+}

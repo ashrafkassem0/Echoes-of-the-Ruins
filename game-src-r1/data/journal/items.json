@@ -1,0 +1,5 @@
+{
+  "test_item": { "title_ar": "شيء للاختبار", "read_text_ar": "نص الاختبار", "sets": {} },
+  "ammar_package": { "title_ar": "طرد مها لعمّار" },
+  "layan_letter": { "title_ar": "رسالة ليان لراشد", "read_text_ar": "[[TODO:PR16]]", "sets": { "read_layan_letter": true } }
+}

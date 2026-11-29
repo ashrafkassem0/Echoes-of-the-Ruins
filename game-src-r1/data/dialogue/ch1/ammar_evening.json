@@ -1,0 +1,9 @@
+{
+  "id": "ammar_evening",
+  "start": "pick",
+  "nodes": {
+    "pick": { "branches": [ { "requires": ["flag:bridge_method=safe"], "next": "safe" } ], "next": "shortcut" },
+    "safe": { "speaker": "ammar", "text_ar": "[[TODO:E04-AMMAR]]", "next": "" },
+    "shortcut": { "speaker": "ammar", "text_ar": "[[TODO:E04-AMMAR]]", "next": "" }
+  }
+}

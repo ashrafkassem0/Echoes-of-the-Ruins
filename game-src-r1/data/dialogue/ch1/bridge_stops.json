@@ -1,0 +1,10 @@
+{
+  "id": "bridge_stops",
+  "start": "delay",
+  "nodes": {
+    "delay": { "speaker": "box", "text": "We are experiencing a temporary delay. Please remain calm.", "phrase_id": "ch1.box.delay.01", "next": "temporary" },
+    "temporary": { "speaker": "salma", "text": "How long is ‘temporary’?", "phrase_id": "ch1.salma.temporary.01", "next": "thanks" },
+    "thanks": { "speaker": "box", "text": "Thank you for your cooperation.", "phrase_id": "ch1.box.thanks.01", "next": "answer" },
+    "answer": { "speaker": "salma", "text": "That’s not an answer.", "phrase_id": "ch1.salma.answer.01", "next": "" }
+  }
+}

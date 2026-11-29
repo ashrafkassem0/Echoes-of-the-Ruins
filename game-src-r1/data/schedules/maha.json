@@ -1,0 +1,9 @@
+{
+  "npc": "maha",
+  "slots": {
+    "night":   { "anchor": "home/maha_bed",     "state": "sleep" },
+    "morning": { "anchor": "home/maha_kitchen", "state": "work"  },
+    "day":     { "anchor": "home/maha_basin",   "state": "idle"  },
+    "evening": { "anchor": "home/maha_kitchen", "state": "idle"  }
+  }
+}

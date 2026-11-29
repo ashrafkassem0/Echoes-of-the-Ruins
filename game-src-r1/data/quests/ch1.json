@@ -1,0 +1,14 @@
+{
+  "flags": {
+    "nader_hid_night_message": false,
+    "told_maha_about_voice": false,
+    "encouraged_basil": false,
+    "read_layan_letter": false,
+    "bridge_method": null,
+    "bridge_stopped": false,
+    "water_days_left": null
+  },
+  "allowed": {
+    "bridge_method": ["safe", "shortcut"]
+  }
+}

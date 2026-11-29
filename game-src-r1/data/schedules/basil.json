@@ -1,0 +1,9 @@
+{
+  "npc": "basil",
+  "slots": {
+    "night":   { "anchor": "village/basil_workshop", "state": "sleep" },
+    "morning": { "anchor": "village/basil_alley",    "state": "idle"  },
+    "day":     { "anchor": "village/basil_workshop", "state": "work"  },
+    "evening": { "anchor": "village/basil_workshop", "state": "idle"  }
+  }
+}

@@ -17,6 +17,7 @@
   "guard_move_speed": 2.0,
   "defeat_impulse": 4.0,
   "defeat_parts_lifetime_sec": 6.0,
+  "hint_sec": 3.0,
   "estimate_minutes_coupling": 3,
   "notebook_minutes_per_real_sec": 0.03,
   "valve_turn_sec": 2.5,
@@ -27,5 +28,16 @@
   "bridge_frozen_deg": 35.0,
   "bridge_move_sec": 6.0,
   "cable_car_sec": 6.0,
-  "safe_method_water_cost": 1
+  "safe_method_water_cost": 1,
+  "prompt_height": 1.6,
+  "cart_move_sec": 2.0,
+  "leave_distance": 6.0,
+  "hand_push_deg": 35.0,
+  "hand_push_sec": 1.5,
+  "caravan_cross_sec": 8.0,
+  "nod_deg": 15.0,
+  "nod_sec": 0.4,
+  "knot_sec": 0.6,
+  "knot_scale": 0.8,
+  "shot_sec": 4.0
 }

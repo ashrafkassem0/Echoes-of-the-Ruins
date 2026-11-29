@@ -1,0 +1,1 @@
+{ "id": "unit_ready", "start": "a", "nodes": { "a": { "speaker": "panel", "text": "Local unit ready.", "phrase_id": "P07", "next": "" } } }

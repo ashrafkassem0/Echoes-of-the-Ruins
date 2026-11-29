@@ -1,0 +1,25 @@
+extends Beat
+
+
+func run() -> void:
+	controls(false)
+	var lamp = node("RadioLamp")
+	lamp.set_state("off")
+	var on_word := func(_i): lamp.flash()
+	DialogueBox.word_revealed.connect(on_word)
+	var on_full := func(): lamp.set_state("off")
+	DialogueBox.line_revealed.connect(on_full)
+	await say("opening")
+	DialogueBox.word_revealed.disconnect(on_word)
+	DialogueBox.line_revealed.disconnect(on_full)
+	lamp.set_state("off")
+	controls(true)
+	enable("RadioUse")
+	await wait_for("radio")
+	await wait_for("radio")
+	enable("RadioUse", false)
+	enable("BedUse")
+	await wait_for("bed")
+	enable("BedUse", false)
+	Story.apply_sets({"nader_hid_night_message": true})
+	finish()

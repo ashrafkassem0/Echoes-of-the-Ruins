@@ -1,0 +1,1 @@
+{ "id": "manual", "start": "a", "nodes": { "a": { "speaker": "manual", "text": "Say the command once. Clearly. Don’t shout.", "phrase_id": "ch1.manual.command.01", "next": "" } } }

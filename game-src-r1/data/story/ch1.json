@@ -1,0 +1,16 @@
+{
+  "chapter": 1,
+  "beats": [
+    { "id": "opening",         "scene": "home",    "slot": "night",   "spawn": "PlayerSpawn" },
+    { "id": "three_minutes",   "scene": "home",    "slot": "morning", "spawn": "PlayerSpawn" },
+    { "id": "bread_and_news",  "scene": "village", "slot": "morning", "spawn": "FromHome" },
+    { "id": "bridge_stops",    "scene": "bridge",  "slot": "morning", "spawn": "PlayerSpawn" },
+    { "id": "safe_method",     "scene": "bridge",  "slot": "day",     "spawn": "PlayerSpawn" },
+    { "id": "first_echo",      "scene": "bridge",  "slot": "day",     "spawn": "PlayerSpawn" },
+    { "id": "guard_unit",      "scene": "bridge",  "slot": "day",     "spawn": "FarBankSpawn" },
+    { "id": "who_signed",      "scene": "bridge",  "slot": "day",     "spawn": "BoxFront" },
+    { "id": "what_changed",    "scene": "village", "slot": "evening", "spawn": "FromBridge" },
+    { "id": "silence",         "scene": "home",    "slot": "evening", "spawn": "FromVillage" },
+    { "id": "while_all_sleep", "scene": "home",    "slot": "night",   "spawn": "PlayerSpawn" }
+  ]
+}

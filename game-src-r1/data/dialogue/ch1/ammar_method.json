@@ -1,0 +1,11 @@
+{
+  "id": "ammar_method",
+  "start": "rule",
+  "nodes": {
+    "rule": { "speaker": "ammar", "text": "And if you skip one, you’ll lose the pump.", "phrase_id": "ch1.ammar.dispute.03", "next": "choose" },
+    "choose": { "choices": [
+      { "text": "Read me the steps.", "phrase_id": "P05", "sets": { "bridge_method": "safe", "water_days_left": { "add": -1 } }, "memory": ["ammar:read_steps"], "next": "" },
+      { "text": "Skip it.", "phrase_id": "P06", "sets": { "bridge_method": "shortcut" }, "memory": ["ammar:skipped"], "next": "" }
+    ] }
+  }
+}

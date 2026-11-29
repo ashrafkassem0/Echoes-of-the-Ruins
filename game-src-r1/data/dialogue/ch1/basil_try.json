@@ -1,0 +1,10 @@
+{
+  "id": "basil_try",
+  "start": "hand",
+  "nodes": {
+    "hand": { "choices": [
+      { "text": "Try it.", "phrase_id": "P03", "sets": { "encouraged_basil": true }, "memory": ["basil:encouraged"], "next": "" },
+      { "text_ar": "امضِ", "memory": ["basil:passed"], "next": "" }
+    ] }
+  }
+}

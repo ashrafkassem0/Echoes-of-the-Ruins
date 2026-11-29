@@ -1,0 +1,8 @@
+{
+  "id": "silence",
+  "start": "ask",
+  "nodes": {
+    "ask": { "speaker": "maha", "text_ar": "سمعتَ شيئاً البارحة. أليس كذلك؟", "next": "answer" },
+    "answer": { "choices": [ { "text_ar": "كان أبي.", "sets": { "told_maha_about_voice": true }, "memory": ["maha:told_about_voice"], "next": "" } ] }
+  }
+}

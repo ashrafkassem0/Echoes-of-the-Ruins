@@ -1,0 +1,9 @@
+{
+  "id": "first_try",
+  "start": "shout",
+  "nodes": {
+    "shout": { "speaker": "nader", "text": "Red Pulse.", "phrase_id": "ch1.nader.redpulse.01", "next": "unclear" },
+    "unclear": { "speaker": "panel", "text": "Not clear. Try again.", "phrase_id": "P08", "next": "again" },
+    "again": { "speaker": "nader", "text": "Okay, again. Slowly this time.", "phrase_id": "ch1.nader.again.01", "next": "" }
+  }
+}

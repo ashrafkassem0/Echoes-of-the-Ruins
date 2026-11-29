@@ -26,8 +26,10 @@
   "slot_blend_sec": 3.0,
   "msaa_3d": "off",
   "screen_space_aa": "off",
+  "use_taa": false,
   "target_frame_ms": null,
   "perf_probe_sec": 60,
   "perf_ms_per_sec": 1000,
-  "perf_bytes_per_mb": 1048576
+  "perf_bytes_per_mb": 1048576,
+  "debug_layer": 100
 }

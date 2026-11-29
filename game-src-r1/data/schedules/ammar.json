@@ -1,0 +1,9 @@
+{
+  "npc": "ammar",
+  "slots": {
+    "night":   { "anchor": "village/ammar_workshop", "state": "sleep" },
+    "morning": { "anchor": "village/ammar_workshop", "state": "work"  },
+    "day":     { "anchor": "bridge/ammar_box",         "state": "idle"  },
+    "evening": { "anchor": "village/ammar_workshop", "state": "idle"  }
+  }
+}

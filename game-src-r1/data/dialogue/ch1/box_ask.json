@@ -1,0 +1,8 @@
+{
+  "id": "box_ask",
+  "start": "ask",
+  "nodes": {
+    "ask": { "choices": [ { "text": "What happened?", "phrase_id": "P04", "next": "thanks" } ] },
+    "thanks": { "speaker": "box", "text": "Thank you for your cooperation.", "phrase_id": "ch1.box.thanks.01", "next": "" }
+  }
+}

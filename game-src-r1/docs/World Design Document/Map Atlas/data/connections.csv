@@ -1,0 +1,14 @@
+scope,connection_id,from_id,to_id,via_id,connection_name,connection_type,canon_status,bidirectional,map_draw_hint
+region,sahl-basin--copper-verge,sahl-basin,copper-verge,,Sahl Basin — Copper Verge Interface,Proposed Regional Proximity,Proposed,yes,Soft transition edge; Dead City on caravan-facing verge
+region,copper-verge--dustroad-expanse,copper-verge,dustroad-expanse,,Copper Verge — Dustroad Corridor,Proposed Route Corridor,Proposed,yes,Caravan road leaving ruins into open corridor
+region,dustroad-expanse--archive-reach,dustroad-expanse,archive-reach,,Dustroad Expanse — Archive Reach Route,Proposed Route Corridor,Proposed,yes,Continue road toward Records Town
+region,hollowback-range--external,hollowback-range,,,Hollowback Range — External Links Not Mapped,Unresolved Regional Connection,Unresolved,no,Detached mountain cluster; dashed link to unknown only
+region,crown-high-station--external,crown-high-station,,,Crown of the High Station — No Confirmed Regional Link,Unresolved / Not Yet Mapped,Unresolved,no,Keep off main map; no route line
+location,canal-crossing,ain-al-sahl,opposite-bank-local-control-unit,lifting-bridge-canal-crossing,Ain al-Sahl Canal Crossing,Bridge Crossing,Confirmed,yes,Solid bridge link; cable-car emergency alternate
+location,ain-al-sahl--dead-city,ain-al-sahl,the-dead-city,,Ain al-Sahl to the Dead City,Caravan Route Segment,Inferred,no,Narrative spine segment; no measured adjacency
+location,dead-city--facility,the-dead-city,abandoned-industrial-facility,,Dead City to the Abandoned Industrial Facility,Caravan Route Segment,Inferred,no,Narrative spine segment
+location,facility--signal-tower,abandoned-industrial-facility,signal-tower,,Abandoned Industrial Facility to the Signal Tower,Caravan Route Segment,Inferred,no,Narrative spine segment
+location,signal-tower--records-town,signal-tower,records-town,,Signal Tower to Records Town,Caravan Route Segment,Inferred,no,Narrative spine segment; destination
+location,hollow-pass-through,hollow-pass-north-entrance,hollow-pass-south-entrance,hollow-pass,Hollow Pass Through-Route,Mountain Tunnel Route,Confirmed,yes,Internal mountain tunnel; not linked to spine yet
+location,hollow-pass--maintenance,hollow-pass,hollow-pass-ventilation-maintenance-room,,Hollow Pass to Ventilation Maintenance Room,Internal Access,Confirmed,no,Interior node inside tunnel
+location,records-town--return-encounter,records-town,unnamed-return-road-encounter,,Records Town Return Road — Unmapped Encounter Area,Return Route / Roadside Encounter,Unresolved,no,Placeholder only; do not finalize position

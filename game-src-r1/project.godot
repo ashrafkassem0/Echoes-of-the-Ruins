@@ -5,7 +5,7 @@ config_version=5
 
 config/name="Echoes of the Ruins"
 config/features=PackedStringArray("4.7", "Forward Plus")
-run/main_scene="res://scenes/boot.tscn"
+run/main_scene="res://src/ui/main_menu.tscn"
 
 [display]
 
@@ -22,3 +22,25 @@ rendering_device/driver.windows="vulkan"
 
 Config="*res://src/core/config.gd"
 InputSetup="*res://src/core/input_setup.gd"
+EventBus="*res://src/core/event_bus.gd"
+GameState="*res://src/core/game_state.gd"
+QuestState="*res://src/core/quest_state.gd"
+DebugTools="*res://src/core/debug_tools.gd"
+PerfProbe="*res://src/core/perf_probe.gd"
+Voice="*res://src/voice/voice_router.gd"
+SceneRouter="*res://src/core/scene_router.gd"
+Story="*res://src/core/story.gd"
+Dialogue="*res://src/dialogue/dialogue_runner.gd"
+NpcMemory="*res://src/core/npc_memory.gd"
+DialogueBox="*res://src/ui/dialogue_box.tscn"
+Journal="*res://src/core/journal.gd"
+JournalPanel="*res://src/ui/journal_panel.tscn"
+SaveSystem="*res://src/core/save_system.gd"
+
+[gui]
+
+theme/custom="res://assets/look/ui/main_theme.tres"
+
+[audio]
+
+driver/enable_input=true

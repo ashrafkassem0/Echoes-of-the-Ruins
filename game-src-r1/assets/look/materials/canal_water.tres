@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://assets/look/shaders/canal_water.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="noise"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="noise_tex"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+noise = SubResource("noise")
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/normal_noise = SubResource("noise_tex")

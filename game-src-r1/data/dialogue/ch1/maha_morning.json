@@ -1,0 +1,13 @@
+{
+  "id": "maha_morning",
+  "start": "ate",
+  "nodes": {
+    "ate": { "speaker": "maha", "text_ar": "نادر. هل أكلت؟", "next": "yes" },
+    "yes": { "choices": [ { "text_ar": "نعم.", "next": "plate", "memory": ["maha:lied_about_eating"] } ] },
+    "plate": { "speaker": "maha", "text_ar": "إذن لماذا طبقك ما زال ممتلئاً؟", "next": "busy" },
+    "busy": { "speaker": "maha", "text_ar": "هل أنت مشغول، أم تتجنبني؟", "next": "answer" },
+    "answer": { "choices": [ { "text_ar": "مشغول.", "next": "noticed", "memory": ["maha:said_busy"] } ], "timeout": "maha_silence_timeout_sec", "timeout_next": "silent" },
+    "silent": { "memory": ["maha:met_silence"], "next": "noticed" },
+    "noticed": { "journal_note": "مها لاحظت.", "memory": ["maha:noticed"], "next": "" }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "opening",
+  "start": "father",
+  "nodes": {
+    "father": { "speaker": "father", "text": "Nader… it’s Dad. Don’t use the main station. Check the local unit first. If you can hear this—", "phrase_id": "ch1.father.opening.01", "next": "" }
+  }
+}

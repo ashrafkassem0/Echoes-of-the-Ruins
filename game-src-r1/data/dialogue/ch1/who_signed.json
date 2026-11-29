@@ -1,0 +1,12 @@
+{
+  "id": "who_signed",
+  "start": "thanks",
+  "nodes": {
+    "thanks": { "speaker": "box", "text": "Thank you for your cooperation.", "phrase_id": "ch1.box.thanks.01", "next": "plate" },
+    "plate": { "speaker": "plate", "text_ar": "سُحبت صلاحيات التحكم المحلي بأمر الإدارة المركزية.", "next": "sign" },
+    "sign": { "speaker": "plate", "text_ar": "توقيع: فيلان", "journal_note": "توقيع: فيلان", "next": "told" },
+    "told": { "speaker": "ammar", "text_ar": "قلتُ لهم إنها فكرة سيئة.", "next": "ask" },
+    "ask": { "choices": [ { "text_ar": "اسأله", "memory": ["ammar:was_asked"], "next": "didnt" } ] },
+    "didnt": { "speaker": "ammar", "text_ar": "لم تسأل.", "next": "" }
+  }
+}

@@ -1,0 +1,1 @@
+{ "id": "pump_on", "start": "a", "nodes": { "a": { "speaker": "panel", "text": "Pump on.", "phrase_id": "P09", "next": "" } } }

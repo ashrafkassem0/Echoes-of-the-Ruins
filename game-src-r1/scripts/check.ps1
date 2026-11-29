@@ -8,9 +8,38 @@ function ReadText([string]$p) { $t = Get-Content $p -Raw -Encoding UTF8; if ($nu
 
 $gdFiles = @(Get-ChildItem "$root/src" -Recurse -Filter *.gd -ErrorAction SilentlyContinue)
 
-foreach ($f in $gdFiles) {
-    $null = & $godot --headless --path $root --check-only --script ("res://" + (RelPath $f.FullName)) 2>&1
-    if ($LASTEXITCODE -ne 0) { $fail.Add("PARSE " + (RelPath $f.FullName)) }
+if ($gdFiles.Count -gt 0) {
+    $runner = Join-Path $root "scripts/tools/zz_parse_check.gd"
+    $items = ($gdFiles | ForEach-Object { '        "res://' + (RelPath $_.FullName) + '",' }) -join "`n"
+    $gd = @"
+extends SceneTree
+
+func _initialize() -> void:
+    var paths := [
+$items
+    ]
+    for p in paths:
+        var s = load(p)
+        if s == null or not s.can_instantiate():
+            print("PARSE " + p.trim_prefix("res://"))
+    print("PARSE RUNNER DONE")
+    quit(0)
+"@
+    $utf8 = New-Object System.Text.UTF8Encoding $false
+    [System.IO.File]::WriteAllText($runner, $gd, $utf8)
+    try {
+        $out = & $godot --headless --path $root --script "res://scripts/tools/zz_parse_check.gd" 2>&1
+        $done = $false
+        foreach ($line in @($out)) {
+            $text = "$line".Trim()
+            if ($text -eq "PARSE RUNNER DONE") { $done = $true }
+            elseif ($text.StartsWith("PARSE ")) { $fail.Add($text) }
+        }
+        if (-not $done) { $fail.Add("PARSE runner") }
+    } finally {
+        Remove-Item -LiteralPath $runner -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath ($runner + ".uid") -Force -ErrorAction SilentlyContinue
+    }
 }
 
 $allowed = @("0", "1", "0.0", "1.0")
