@@ -1,0 +1,25 @@
+{
+  "actions": {
+    "move_forward": ["W", "Up"],
+    "move_back": ["S", "Down"],
+    "move_left": ["A", "Left"],
+    "move_right": ["D", "Right"],
+    "run": ["Shift"],
+    "interact": ["E"],
+    "attack": ["F"],
+    "dodge": ["Space"],
+    "journal": ["Tab"],
+    "ui_meaning": ["Q"],
+    "cmd_red_pulse": ["R"],
+    "voice_push_to_talk": ["V"]
+  },
+  "debug_actions": {
+    "debug_next_slot": ["F1"],
+    "debug_reload_look": ["F2"],
+    "debug_water_minus": ["F3"],
+    "debug_pump_toggle": ["F4"],
+    "debug_lamp_cycle": ["F5"],
+    "debug_perf_probe": ["F6"],
+    "debug_next_beat": ["F7"]
+  }
+}

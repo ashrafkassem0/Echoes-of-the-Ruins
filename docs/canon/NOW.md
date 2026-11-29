@@ -1,92 +1,110 @@
 # Task
-Release / Phase / Story / Task: R1 / P1 الأساس (M0) / S1 النافذة الأولى / T01 هيكل المشروع ومسار Godot
-Goal (سطر واحد): أنشئ `project.godot` وهيكل المجلدات و`README.md`، واحفظ مسار Godot في `scripts/godot_exe.txt`.
+Release / Phase / Story / Task: R1 / P1 الأساس (M0) / S1 النافذة الأولى / T04 فاحص القواعد check.ps1
+Goal (سطر واحد): اكتب `scripts/check.ps1` الذي يفشل عند أي خرق للقواعد الثمانية، وأثبت أنه يفشل على `var x = 42`.
 Why (سطران من خبرة اللعبة أو Godot أو تعلم اللغة، جاهزان، بلا روابط خارجية):
-Godot يقرأ المشروع كله من `project.godot`؛ العارض وواجهة الرسوم إن خطئا الآن فكل قياس بصري لاحق يُقاس على عارض خاطئ.
-نسخة Windows العادية من Godot لا تُرجع رمز خروج إلى PowerShell؛ نسخة `_console` تفعل، وكل سكربت لاحق يعتمد على رمز الخروج.
+النموذج الضعيف يُقيَّد بالآلة لا بالوعظ؛ فاحص يرفض رقماً سحرياً أو طلب شبكة يوقف الخطأ قبل أن يصير عادة.
+فاحص لم يُرَ يفشل مرة لا يُوثق به؛ لذلك يُختبر على ملف مخالف عمداً ثم يُحذف الملف.
 
 Read only:
 - docs/canon/00_SCOPE.md
 - docs/canon/NOW.md
 Edit only:
-- project.godot (جديد)
-- README.md (جديد)
-- scripts/godot_exe.txt (جديد)
-- docs/.gdignore (جديد، فارغ)
-- ملفات `.gitkeep` في المجلدات المذكورة في الخطوة 4
+- scripts/check.ps1 (جديد)
+- src/core/zz_check_probe.gd (مؤقت، يُحذف في الخطوة 5)
 Do not open:
 - World Design Document
 - أي إصدار أو قصة غير هذه
 - docs/story.md، docs/canon/06_RELEASES.md، وبقية docs/canon/tasks/
 
 Facts you must not change:
-- جذر المشروع هو جذر المستودع: `D:\english\game-v2` (فيه `docs/`).
-- المحرك Godot 4 Stable. اللغة GDScript وحدها. الهدف Windows x64. بلا شبكة.
-- العارض `forward_plus`. واجهة الرسوم `vulkan`. النافذة `1920×1080`. التمدد `canvas_items`.
-- اسم المشروع: `Echoes of the Ruins`.
-- الحد الأدنى للنسخة: 4.3 (يحتاجه الأمر `--import`).
-- لا إضافات (addons)، ولا C#، ولا GDExtension.
+- الفحوص الثمانية: تحليل GDScript؛ أرقام في `src/**/*.gd` غير `0` `1` `-1` `0.0` `1.0` `-1.0`؛ الشبكة (`HTTPRequest` `HTTPClient` `WebSocketPeer` `StreamPeerTCP` `TCPServer` `PacketPeerUDP` `ENetMultiplayerPeer` `http://` `https://`)؛ `OS.execute` أو `OS.create_process` خارج `src/voice/`؛ `set_flag(` خارج `src/core/`؛ أكثر من `DirectionalLight3D` واحد في مشهد، أو أكثر من `max_local_lights` من `OmniLight3D`/`SpotLight3D`/نسخ `status_lamp.tscn`؛ مجلد في `assets/third_party/` أو `tools/stt/` بلا `LICENSE` أو بلا ذكر في `ASSET_MANIFEST.md`؛ JSON غير صالح في `data/`.
+- الناتج عند النجاح سطر واحد: `CHECK OK`، ورمز خروج 0. عند الفشل: سطر لكل مخالفة ثم `CHECK FAILED <n>`، ورمز خروج 1.
 
 Steps:
-1. في PowerShell من جذر المستودع شغّل:
-   `Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter "Godot_v4*_console.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName`
-   إن كان الناتج فارغاً: توقف (Stop if).
-2. أنشئ `scripts/godot_exe.txt` وفيه المسار الناتج في سطر واحد بلا مسافات زائدة.
-3. شغّل `& (Get-Content scripts/godot_exe.txt -Raw).Trim() --version`. الناتج مثل `4.5.stable.official.xxxxx`. خذ `MAJOR.MINOR` (مثلاً `4.5`). إن كان MAJOR غير 4 أو MINOR أقل من 3: توقف.
-4. أنشئ هذه المجلدات، وفي كل واحد ملفاً فارغاً اسمه `.gitkeep`:
-   `scripts/tools`، `src/core`، `src/player`، `src/combat`، `src/enemies`، `src/dialogue`، `src/voice`، `src/ui`، `src/world`، `src/story`، `data/dialogue/ch1`، `data/quests`، `data/phrases`، `data/schedules`، `data/config`، `data/layout`، `scenes`، `assets/third_party`، `assets/look/lut`، `assets/look/materials`، `assets/look/shaders`، `tools/stt`، `tests`.
-5. أنشئ `docs/.gdignore` فارغاً (يمنع Godot من استيراد صور وCSV في `docs/`).
-6. أنشئ `project.godot` بهذا النص حرفياً، مع وضع `MAJOR.MINOR` من الخطوة 3 مكان `<VER>`:
+1. أنشئ `scripts/check.ps1` بهذا النص حرفياً:
+```powershell
+$ErrorActionPreference = "Continue"
+$root = Split-Path -Parent $PSScriptRoot
+$godot = (Get-Content "$root/scripts/godot_exe.txt" -Raw).Trim()
+$fail = New-Object System.Collections.Generic.List[string]
+
+function RelPath([string]$p) { return ($p.Substring($root.Length + 1) -replace '\\', '/') }
+function ReadText([string]$p) { $t = Get-Content $p -Raw -Encoding UTF8; if ($null -eq $t) { return "" }; return $t }
+
+$gdFiles = @(Get-ChildItem "$root/src" -Recurse -Filter *.gd -ErrorAction SilentlyContinue)
+
+foreach ($f in $gdFiles) {
+    $null = & $godot --headless --path $root --check-only --script ("res://" + (RelPath $f.FullName)) 2>&1
+    if ($LASTEXITCODE -ne 0) { $fail.Add("PARSE " + (RelPath $f.FullName)) }
+}
+
+$allowed = @("0", "1", "0.0", "1.0")
+foreach ($f in $gdFiles) {
+    $lines = @(Get-Content $f.FullName -Encoding UTF8)
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        $code = [regex]::Replace([string]$lines[$i], '"[^"]*"', '""')
+        $code = [regex]::Replace($code, "'[^']*'", "''")
+        $hash = $code.IndexOf('#')
+        if ($hash -ge 0) { $code = $code.Substring(0, $hash) }
+        foreach ($m in [regex]::Matches($code, '(?<![\w.])\d+(\.\d+)?(?![\w.])')) {
+            if ($allowed -notcontains $m.Value) { $fail.Add("NUMBER " + (RelPath $f.FullName) + ":" + ($i + 1) + " " + $m.Value) }
+        }
+    }
+}
+
+$net = @("HTTPRequest", "HTTPClient", "WebSocketPeer", "StreamPeerTCP", "TCPServer", "PacketPeerUDP", "ENetMultiplayerPeer", "http://", "https://")
+foreach ($f in $gdFiles) {
+    $rel = RelPath $f.FullName
+    $text = ReadText $f.FullName
+    foreach ($p in $net) { if ($text.Contains($p)) { $fail.Add("NETWORK " + $rel + " " + $p) } }
+    if (-not $rel.StartsWith("src/voice/") -and ($text.Contains("OS.execute") -or $text.Contains("OS.create_process"))) { $fail.Add("PROCESS " + $rel) }
+    if (-not $rel.StartsWith("src/core/") -and $text.Contains("set_flag(")) { $fail.Add("FLAG " + $rel) }
+}
+
+$maxLocal = (ReadText "$root/data/config/look.json" | ConvertFrom-Json).max_local_lights
+$scenes = @(Get-ChildItem "$root/scenes", "$root/src" -Recurse -Filter *.tscn -ErrorAction SilentlyContinue)
+foreach ($s in $scenes) {
+    $t = ReadText $s.FullName
+    $dir = ([regex]::Matches($t, 'type="DirectionalLight3D"')).Count
+    $loc = ([regex]::Matches($t, 'type="(OmniLight3D|SpotLight3D)"')).Count
+    $lamp = [regex]::Match($t, '\[ext_resource[^\]]*path="res://src/world/status_lamp.tscn"[^\]]*id="([^"]+)"')
+    if ($lamp.Success) { $loc += ([regex]::Matches($t, 'instance=ExtResource\("' + [regex]::Escape($lamp.Groups[1].Value) + '"\)')).Count }
+    if ($dir -gt 1) { $fail.Add("LIGHTS directional " + $dir + " " + (RelPath $s.FullName)) }
+    if ($loc -gt $maxLocal) { $fail.Add("LIGHTS local " + $loc + " " + (RelPath $s.FullName)) }
+}
+
+$manifest = ""
+if (Test-Path "$root/ASSET_MANIFEST.md") { $manifest = ReadText "$root/ASSET_MANIFEST.md" }
+foreach ($d in @(Get-ChildItem "$root/assets/third_party", "$root/tools/stt" -Directory -ErrorAction SilentlyContinue)) {
+    if (@(Get-ChildItem $d.FullName -Filter "LICENSE*" -File).Count -eq 0) { $fail.Add("ASSET no LICENSE " + $d.Name) }
+    if (-not $manifest.Contains($d.Name)) { $fail.Add("ASSET not in manifest " + $d.Name) }
+}
+
+foreach ($j in @(Get-ChildItem "$root/data" -Recurse -Filter *.json -ErrorAction SilentlyContinue)) {
+    try { $null = ReadText $j.FullName | ConvertFrom-Json -ErrorAction Stop } catch { $fail.Add("JSON " + (RelPath $j.FullName)) }
+}
+
+if ($fail.Count -eq 0) { Write-Output "CHECK OK"; exit 0 }
+foreach ($x in $fail) { Write-Output $x }
+Write-Output ("CHECK FAILED " + $fail.Count)
+exit 1
 ```
-; Engine configuration file.
-config_version=5
-
-[application]
-
-config/name="Echoes of the Ruins"
-config/features=PackedStringArray("<VER>", "Forward Plus")
-
-[display]
-
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-window/stretch/mode="canvas_items"
-
-[rendering]
-
-renderer/rendering_method="forward_plus"
-rendering_device/driver.windows="vulkan"
-```
-7. أنشئ `README.md` بهذا النص، مع وضع ناتج الخطوة 3 كاملاً مكان `<VERSION>`:
-```
-# Echoes of the Ruins
-
-## نسخة Godot المجمّدة
-<VERSION>
-لا ترقية أثناء البناء دون المالك.
-
-## الأوامر (من جذر المستودع)
-- استيراد: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/import.ps1`
-- اختبارات: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1`
-- فحص القواعد: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1`
-- تشغيل: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run.ps1`
-- بناء Windows Debug: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export_win.ps1`
-
-## الجهاز المرجعي
-(فارغ حتى القياس)
-```
-8. شغّل: `& (Get-Content scripts/godot_exe.txt -Raw).Trim() --headless --path . --quit` ثم `echo $LASTEXITCODE`.
+2. شغّل `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1`. يجب أن يطبع `CHECK OK`.
+3. أنشئ `src/core/zz_check_probe.gd` بسطرين: `extends Node` ثم `var x = 42`.
+4. شغّل `check.ps1` مرة أخرى. يجب أن يطبع سطراً فيه `NUMBER src/core/zz_check_probe.gd:2 42` ثم `CHECK FAILED 1`، ورمز خروج 1.
+5. احذف `src/core/zz_check_probe.gd`. شغّل `check.ps1` ثالثة: `CHECK OK`.
 
 Done when:
-- الأمر: `& (Get-Content scripts/godot_exe.txt -Raw).Trim() --headless --path . --quit; echo $LASTEXITCODE`
-- الناتج المتوقع: آخر سطر `0`، ولا سطر يبدأ بـ `ERROR`، وظهر مجلد `.godot/` في الجذر.
-- ما يمر: المشروع يُفتح بلا أخطاء، و`README.md` يذكر رقم النسخة.
+- الأمر: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1; echo $LASTEXITCODE`
+- الناتج المتوقع: `CHECK OK` ثم `0`، بعد أن شوهد `CHECK FAILED 1` في الخطوة 4.
+- ما يمر: `scripts/test.ps1` ما زال يطبع `FAILED 0`.
 
 Stop if:
 - ملف مفقود، قرار [OPEN]، أو تعارض. اكتب docs/canon/BLOCKED.md بالمعرّف وتوقف.
-- لم يُعثر على `Godot_v4*_console.exe`، أو النسخة أقل من 4.3، أو `project.godot` موجود من قبل.
+- الخطوة 2 تطبع مخالفة في ملف لم تكتبه أنت (أبلغ بها، لا تصلح الملف).
+- الخطوة 4 لا تفشل.
 - لا تصلح التصميم. لا تبدأ التاسك التالي.
 
 Report:
 ما نُفّذ، الأمر الذي اشتغل وناتجه، ما لم يُختبر.
-اذكر مسار Godot ورقم النسخة كما طُبع.
+انسخ ناتج الخطوات 2 و4 و5 حرفياً.

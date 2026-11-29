@@ -1,11 +1,13 @@
-# BLOCKED
+# BLOCKED — R1-P1-S1-T04
 
-## R1-P1-S1-T01
+Task: R1-P1-S1-T04 فاحص القواعد check.ps1
 
-**المعرّف:** R1-P1-S1-T01 — هيكل المشروع ومسار Godot
+Stop reason: الخطوة 2 طبعت مخالفة في ملف لم يُكتب في هذا التاسك (لا يُصلح الملف حسب NOW.md).
 
-**سبب الإيقاف:** ملف `project.godot` موجود مسبقاً في جذر المستودع. شرط المهمة: إنشاء ملف جديد؛ عند الوجود يُكتب BLOCKED ويتوقف التنفيذ قبل الخطوة 6.
+Violation:
+```
+PARSE src/core/input_setup.gd
+CHECK FAILED 1
+```
 
-**مسار Godot (خطوة 1):** `C:\Users\ashka\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
-
-**ما لم يُختبر:** `--version`، `--headless --path . --quit`، ومعيار Done when.
+Exit code: 1

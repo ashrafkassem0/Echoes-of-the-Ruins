@@ -1,0 +1,19 @@
+{
+  "camera_yaw_deg": 45,
+  "camera_pitch_deg": -35,
+  "camera_ortho_size": 12.0,
+  "camera_distance": 30.0,
+  "player_walk_speed": 3.0,
+  "player_run_speed": 5.5,
+  "time_slots": ["night", "morning", "day", "evening"],
+  "water_days_start": 12,
+  "water_level_tween_sec": 2.0,
+  "pump_pulse_interval_sec": 1.2,
+  "pump_pulse_max_distance": 30.0,
+  "pump_pulse_sample_path": null,
+  "pump_states": ["beating", "silent", "skip_one", "limping"],
+  "pump_limp_every_n": 3,
+  "wires_loop_path": null,
+  "npc_walk_speed": 1.5,
+  "npc_arrive_distance": 0.2
+}

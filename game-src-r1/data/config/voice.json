@@ -1,0 +1,16 @@
+{
+  "provider": "stub",
+  "sample_rate_hz": 16000,
+  "pcm_bytes_per_sample": 2,
+  "commands": { "red_pulse": { "aliases": ["red pulse"] } },
+  "fuzzy_max_edit_distance": null,
+  "clip_peak_ratio": null,
+  "accept_latency_ms": null,
+  "stt_executable": null,
+  "stt_args": null,
+  "stt_model": null,
+  "latency_log_path": "user://voice_latency.csv",
+  "voice_raw_path": "user://voice_raw.wav",
+  "voice_tmp_path": "user://voice_tmp.wav",
+  "lamp_hum_sample_path": null
+}
