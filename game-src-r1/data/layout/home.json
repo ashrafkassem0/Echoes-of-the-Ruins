@@ -44,8 +44,7 @@
   ],
   "cylinders": [
     { "name": "Valve", "radius": 0.3, "height": 0.08, "position": [4, 1.2, -4.7], "rotation_deg": [90, 0, 0], "material": "copper" },
-    { "name": "Plate", "radius": 0.2, "height": 0.05, "position": [2.4, 0.83, 0.5], "material": "plaster" },
-    { "name": "Layan", "radius": 0.28, "height": 1.5, "position": [1.4, 0.75, 2], "material": "shadow", "visible": false }
+    { "name": "Plate", "radius": 0.2, "height": 0.05, "position": [2.4, 0.83, 0.5], "material": "plaster" }
   ],
   "planes": [
     { "name": "BasinWater", "size": [1, 0.6], "position": [5.2, 0.08, -4.3], "material": "canal_water" },
@@ -76,6 +75,7 @@
   "instances": [
     { "name": "RadioLamp", "scene": "res://src/world/status_lamp.tscn", "position": [-4.55, 1.6, -4.2], "props": { "lamp_id": "workshop_radio" } },
     { "name": "Maha", "scene": "res://src/world/npc.tscn", "props": { "npc_id": "maha", "scene_name": "home" } },
+    { "name": "Layan", "scene": "res://assets/characters/layan/layan_rigged.glb", "position": [1.4, 0, 2], "rotation_deg": [0, 180, 0], "visible": false },
     { "name": "PumpPulse", "scene": "res://src/world/pump_pulse.tscn", "position": [14, 1, -12] },
     { "name": "Wires", "scene": "res://src/world/wires_ambience.tscn" },
     { "name": "Player", "scene": "res://src/player/player.tscn", "position": [-4, 0, 0] },

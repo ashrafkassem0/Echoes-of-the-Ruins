@@ -29,6 +29,8 @@
 [ext_resource type="Script" path="res://src/player/camera_rig.gd" id="27_tnwo6"]
 [ext_resource type="PackedScene" path="res://src/ui/notebook_panel.tscn" id="28_jc146"]
 [ext_resource type="Script" path="res://src/ui/notebook_panel.gd" id="29_tilxw"]
+[ext_resource type="PackedScene" path="res://assets/characters/layan/layan_rigged.glb" id="30_layan"]
+[ext_resource type="Script" path="res://src/world/posed_model.gd" id="31_layan"]
 
 [sub_resource type="Environment" id="Environment_dy5n5"]
 background_mode = 1
@@ -527,8 +529,10 @@ mesh = SubResource("CylinderMesh_h376x")
 [node name="Layan" type="MeshInstance3D" parent="." unique_id=416050959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.75, 2)
 visible = false
-material_override = ExtResource("9_ucx8p")
-mesh = SubResource("CylinderMesh_76pr5")
+script = ExtResource("31_layan")
+
+[node name="Model" parent="Layan" instance=ExtResource("30_layan")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.75, 0)
 
 [node name="BasinWater" type="MeshInstance3D" parent="." unique_id=926180502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0.08, -4.3)
