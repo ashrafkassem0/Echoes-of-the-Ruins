@@ -1,6 +1,8 @@
 extends Node3D
 
 @export var target_path: NodePath
+@export var use_pitch_override: bool = false
+@export var pitch_override_deg: float = -15.0
 
 var _target: Node3D
 
@@ -10,7 +12,7 @@ func _ready() -> void:
 	var cam: Camera3D = $Camera
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = Config.get_value("world", "camera_ortho_size")
-	var pitch_deg: float = Config.get_value("world", "camera_pitch_deg")
+	var pitch_deg: float = pitch_override_deg if use_pitch_override else Config.get_value("world", "camera_pitch_deg")
 	var dist: float = Config.get_value("world", "camera_distance")
 	cam.rotation_degrees.x = pitch_deg
 	var pitch := deg_to_rad(pitch_deg)

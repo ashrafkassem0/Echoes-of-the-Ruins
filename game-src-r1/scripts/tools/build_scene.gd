@@ -99,17 +99,12 @@ func _add_environment() -> void:
 
 
 func _body(d: Dictionary, mesh: Mesh, shape: Shape3D, collide: bool) -> Node3D:
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	var mat = _material(d.get("material", ""))
-	if mat != null:
-		mi.material_override = mat
-	var node: Node3D = mi
+	var visual := _visual(d, mesh)
+	var node: Node3D = visual
 	if collide:
 		node = StaticBody3D.new()
 		if d.get("mesh", true):
-			mi.name = "Mesh"
-			node.add_child(mi)
+			node.add_child(visual)
 		var cs := CollisionShape3D.new()
 		cs.name = "Shape"
 		cs.shape = shape
@@ -117,6 +112,25 @@ func _body(d: Dictionary, mesh: Mesh, shape: Shape3D, collide: bool) -> Node3D:
 	node.name = d["name"]
 	_finish(node, d)
 	return node
+
+
+func _visual(d: Dictionary, mesh: Mesh) -> Node3D:
+	var model := str(d.get("model", ""))
+	if model != "":
+		var packed := load(model) as PackedScene
+		if packed == null:
+			push_error("build_scene: cannot load " + model)
+		else:
+			var inst := packed.instantiate()
+			inst.name = "Model"
+			return inst
+	var mi := MeshInstance3D.new()
+	mi.name = "Mesh"
+	mi.mesh = mesh
+	var mat = _material(d.get("material", ""))
+	if mat != null:
+		mi.material_override = mat
+	return mi
 
 
 func _finish(node: Node, d: Dictionary) -> void:
@@ -141,9 +155,10 @@ func _attach(node: Node, parent_path: String, own_children: bool) -> void:
 
 func _own(node: Node, recurse: bool) -> void:
 	node.owner = root3d
-	if recurse:
-		for c in node.get_children():
-			_own(c, true)
+	if not recurse or node.scene_file_path != "":
+		return
+	for c in node.get_children():
+		_own(c, true)
 
 
 func _material(mat_name: String):
