@@ -17,6 +17,21 @@ func test_required_nodes():
 	return true if missing.is_empty() else "missing: " + str(missing)
 
 
+func test_two_rooms_around_a_living_room():
+	var s := _scene()
+	var nader_wall: Node3D = s.get_node("PartNaderN")
+	var maha_wall: Node3D = s.get_node("PartMahaN")
+	var bed: Vector3 = s.get_node("Bed").global_position
+	var maha_bed: Vector3 = s.get_node("MahaBed").global_position
+	var table: Vector3 = s.get_node("Table").global_position
+	var window: Vector3 = s.get_node("Window").global_position
+	var west: bool = bed.x < nader_wall.global_position.x
+	var east: bool = maha_bed.x > maha_wall.global_position.x
+	var middle: bool = table.x > nader_wall.global_position.x and table.x < maha_wall.global_position.x and window.x > nader_wall.global_position.x and window.x < maha_wall.global_position.x
+	s.free()
+	return west and east and middle
+
+
 func test_interactables_start_disabled():
 	var s := _scene()
 	var ok := true
@@ -24,6 +39,21 @@ func test_interactables_start_disabled():
 		ok = ok and s.get_node(n).enabled == false
 	s.free()
 	return ok
+
+
+func test_door_blocks_until_the_task_is_done():
+	var s := _scene()
+	var shape: CollisionShape3D = s.get_node("DoorGate/Shape")
+	var notice: Label3D = s.get_node("DoorNotice")
+	var sense = s.get_node("DoorGate/DoorSense")
+	var shut: bool = not shape.disabled and notice.text == "لم تنتهِ من المهمة الموكلة إليك." and not notice.visible
+	sense._on_body_entered(s.get_node("Player"))
+	var warned: bool = notice.visible
+	s.get_node("ToVillage").enabled = true
+	sense.refresh()
+	var open: bool = shape.disabled and not s.get_node("DoorGate/Mesh").visible and not notice.visible
+	s.free()
+	return shut and warned and open
 
 
 func test_one_local_light():

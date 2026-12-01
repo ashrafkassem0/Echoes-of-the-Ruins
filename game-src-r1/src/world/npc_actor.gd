@@ -14,9 +14,15 @@ var _anim: AnimationPlayer
 var _idle_anim := ""
 var _walk_anim := ""
 
+# glTF up (+Y) lies along the bed's long axis; glTF face (+Z) points up.
+const _BED_LIE_BASIS := Basis(Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(0, 1, 0))
+var _bed_lie_offset := Vector3.ZERO
+
 
 func _ready() -> void:
 	add_to_group("npc")
+	var lie: Array = Config.get_value("world", "bed_lie_offset")
+	_bed_lie_offset = Vector3(lie[0], lie[1], lie[lie.size() - 1])
 	_attach_model()
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/schedules/%s.json" % npc_id))
 	if typeof(data) != TYPE_DICTIONARY:
@@ -70,6 +76,7 @@ func hold(value: bool) -> void:
 	if value:
 		_walking = false
 		velocity = Vector3.ZERO
+	_apply_pose()
 	_sync_anim()
 
 
@@ -91,11 +98,13 @@ func _apply_slot(slot: String, walk: bool) -> void:
 	if target_marker == "":
 		visible = false
 		_walking = false
+		_apply_pose()
 		_sync_anim()
 		return
 	var marker: Node3D = owner.get_node_or_null("Markers/" + target_marker) if owner != null else null
 	if marker == null:
 		push_warning("npc_actor: missing marker " + target_marker)
+		_apply_pose()
 		_sync_anim()
 		return
 	visible = true
@@ -104,6 +113,7 @@ func _apply_slot(slot: String, walk: bool) -> void:
 	else:
 		global_position = marker.global_position
 		_walking = false
+	_apply_pose()
 	_update_tag()
 	_sync_anim()
 
@@ -118,6 +128,9 @@ func _physics_process(_delta: float) -> void:
 	if to.length() <= Config.get_value("world", "npc_arrive_distance"):
 		_walking = false
 		velocity = Vector3.ZERO
+		if target_marker.ends_with("_bed"):
+			global_position = marker.global_position
+		_apply_pose()
 		_update_tag()
 		arrived.emit(target_marker)
 		_sync_anim()
@@ -127,6 +140,38 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	$Tag.text = npc_id + " : walk"
 	_sync_anim()
+
+
+func _on_bed() -> bool:
+	if current_state != "sleep" or _walking or _held or not target_marker.ends_with("_bed"):
+		return false
+	var marker := _marker(target_marker)
+	if marker == null:
+		return false
+	return global_position.distance_to(marker.global_position) <= Config.get_value("world", "npc_arrive_distance")
+
+
+func _marker(marker_name: String) -> Node3D:
+	if owner == null:
+		return null
+	return owner.get_node_or_null("Markers/" + marker_name) as Node3D
+
+
+func _apply_pose() -> void:
+	var model := get_node_or_null("Model") as Node3D
+	var lying := _on_bed()
+	if lying:
+		var marker := _marker(target_marker)
+		if marker != null:
+			global_rotation = marker.global_rotation
+	if model != null:
+		if lying:
+			model.transform = Transform3D(_BED_LIE_BASIS, _bed_lie_offset)
+		else:
+			model.position = Vector3.ZERO
+			model.rotation = Vector3(0, PI, 0)
+	if has_node("Shape"):
+		$Shape.disabled = lying
 
 
 func _update_tag() -> void:

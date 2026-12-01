@@ -13,6 +13,23 @@ func test_evening_applied():
 	return ok if ok else "evening slot does not match look.json"
 
 
+func test_night_covers_and_morning_keeps_the_colors():
+	var s: Node = load("res://scenes/home.tscn").instantiate()
+	add_child(s)
+	var applier = s.get_node("LookApplier")
+	var sun: DirectionalLight3D = s.get_node("Sun")
+	var env: Environment = s.get_node("WorldEnvironment").environment
+	applier.apply_slot_now("night")
+	var night_energy := sun.light_energy
+	var night_ambient := env.ambient_light_color.get_luminance()
+	var night_fog := env.fog_density
+	applier.apply_slot_now("morning")
+	var morning_clear: bool = sun.light_energy > night_energy and env.ambient_light_color.get_luminance() < 0.4 and env.fog_density < night_fog
+	var night_dark: bool = night_ambient < 0.12 and night_energy < 0.2
+	s.free()
+	return night_dark and morning_clear
+
+
 func test_expensive_effects_off():
 	var s: Node = load("res://scenes/village.tscn").instantiate()
 	add_child(s)

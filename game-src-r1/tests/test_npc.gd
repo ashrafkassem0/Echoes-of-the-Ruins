@@ -37,6 +37,28 @@ func test_ammar_hidden_by_day():
 	return ok
 
 
+func test_maha_lies_on_the_bed_at_night():
+	GameState.set_time_slot("night")
+	var s: Node = load("res://scenes/home.tscn").instantiate()
+	add_child(s)
+	var maha: CharacterBody3D = s.get_node("Maha")
+	var model: Node3D = maha.get_node("Model")
+	var along: Vector3 = model.global_basis.y
+	var face: Vector3 = model.global_basis.z
+	var mid := model.global_position + along * 0.84
+	var bed: Node3D = s.get_node("MahaBed")
+	var lying: bool = absf(along.y) < 0.05 and absf(along.x) > 0.95 and face.y > 0.95
+	var on_bed: bool = Vector2(mid.x, mid.z).distance_to(Vector2(bed.global_position.x, bed.global_position.z)) < 0.2
+	var on_mattress: bool = mid.y > 0.6 and mid.y < 1.15
+	var shape := maha.get_node("Shape") as CollisionShape3D
+	var clear: bool = shape.disabled
+	GameState.set_time_slot("morning")
+	var stood: bool = absf(model.global_basis.y.y) > 0.95 and not shape.disabled
+	s.free()
+	GameState.set_time_slot("night")
+	return lying and on_bed and on_mattress and clear and stood
+
+
 func test_hold_stops_schedule():
 	GameState.set_time_slot("night")
 	var s := _village()

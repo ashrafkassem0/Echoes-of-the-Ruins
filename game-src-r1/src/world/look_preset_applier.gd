@@ -47,6 +47,7 @@ func apply_static() -> void:
 	env.adjustment_color_correction = load(lut) if lut != null else null
 	env.background_mode = Environment.BG_COLOR
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_sky_contribution = 0.0
 	var sun := _sun()
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = _look("dir_shadow_max_distance")
@@ -68,7 +69,9 @@ func apply_slot_now(slot: String) -> void:
 	sun.light_energy = s["sun_energy"]
 	sun.rotation_degrees.x = s["sun_pitch_deg"]
 	env.ambient_light_color = Color(s["ambient_color"])
+	env.ambient_light_energy = s["ambient_energy"]
 	env.fog_light_color = Color(s["fog_color"])
+	env.fog_density = s["fog_density"]
 	env.background_color = Color(s["fog_color"])
 
 
@@ -84,7 +87,9 @@ func blend_to(slot: String) -> void:
 	_tween.tween_property(sun, "light_energy", float(s["sun_energy"]), t)
 	_tween.tween_property(sun, "rotation_degrees:x", float(s["sun_pitch_deg"]), t)
 	_tween.tween_property(env, "ambient_light_color", Color(s["ambient_color"]), t)
+	_tween.tween_property(env, "ambient_light_energy", float(s["ambient_energy"]), t)
 	_tween.tween_property(env, "fog_light_color", Color(s["fog_color"]), t)
+	_tween.tween_property(env, "fog_density", float(s["fog_density"]), t)
 	_tween.tween_property(env, "background_color", Color(s["fog_color"]), t)
 
 
